@@ -1,42 +1,78 @@
 {
   "expo": {
-    "name": "FinexisAI",
-    "slug": "FinexisAI",
+    "name": "Finexis AI",
+    "slug": "finexisai",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "finexisai",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#090D16",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#090D16",
+      "resizeMode": "contain",
+      "image": "./assets/images/splash-icon.png"
+    },
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "supportsTablet": true,
+      "bundleIdentifier": "com.finexis.ai",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Finexis AI uses the camera to scan receipts and invoices.",
+        "NSPhotoLibraryUsageDescription": "Finexis AI reads receipt photos you pick from your library.",
+        "NSMicrophoneUsageDescription": "Finexis AI uses the microphone for voice questions.",
+        "NSSpeechRecognitionUsageDescription": "Finexis AI transcribes your spoken questions on device."
+      }
     },
     "android": {
+      "package": "com.finexis.ai",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#090D16",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": ["CAMERA", "RECORD_AUDIO"]
     },
     "web": {
-      "output": "server",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/favicon.png",
+      "bundler": "metro"
     },
     "plugins": [
-      "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#090D16",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 96
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Finexis AI reads receipt photos you pick from your library.",
+          "cameraPermission": "Finexis AI uses the camera to scan receipts and invoices.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Finexis AI uses the microphone for voice questions.",
+          "speechRecognitionPermission": "Finexis AI transcribes your spoken questions on device."
+        }
+      ],
+      [
+        "llama.rn",
+        {
+          "enableEntitlements": true,
+          "entitlementsProfile": "production",
+          "forceCxx20": true,
+          "enableOpenCLAndHexagon": true
         }
       ]
-    ],
-    "experiments": {
-      "typedRoutes": true,
-      "reactCompiler": true
-    }
+    ]
   }
 }
